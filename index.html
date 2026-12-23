@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Toán Vui Nhộn - Tiểu Học</title>
+  <style>
+    :root {
+      --bg: #f4f7ff;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #fff;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.2);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      opacity: 0.92;
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-pill {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .grade-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .grade-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .grade-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .question-box {
+      background: #f8faff;
+      border: 2px dashed #c7d2fe;
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .visual-dots {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      min-height: 36px;
+      word-break: break-word;
+    }
+
+    .question-text {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .hint-text {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      padding: 16px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #166534;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input[type="number"].answer-input {
+      width: 170px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback {
+      text-align: center;
+      font-weight: 700;
+      min-height: 28px;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .feedback.ok { color: var(--success); }
+    .feedback.err { color: var(--danger); }
+
+    /* Multiplication Table */
+    .table-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mult-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .mult-card span {
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    /* Badges Shop */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .pet-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .pet-card.unlocked {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .pet-icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    /* Notes & Sketchpad */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .note-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .note-item {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .note-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    canvas.sketch-pad {
+      width: 100%;
+      height: 300px;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+        linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+      background-size: 24px 24px;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .question-text {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Học Toán Vui Nhộn</h1>
+        <p>Luyện tập Lớp 1 – Lớp 5, bảng cửu chương, huy hiệu &amp; góc ghi chú</p>
+      </div>
+      <div class="stats">
+        <div class="badge-pill">⭐ Sao: <span id="starCount">0</span></div>
+        <div class="badge-pill">🔥 Chuỗi đúng: <span id="streakCount">0</span></div>
+        <div class="badge-pill">🐾 Linh vật: <span id="unlockedCount">0</span>/6</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Chức năng chính">
+      <button class="tab-btn active" data-tab="practice">🎯 Luyện Tập</button>
+      <button class="tab-btn" data-tab="multiplication">🔢 Bảng Nhân</button>
+      <button class="tab-btn" data-tab="shop">🏆 Đổi Huy Hiệu</button>
+      <button class="tab-btn" data-tab="notes">📝 Ghi Chú &amp; Nháp</button>
+    </nav>
+
+    <!-- TAB 1: PRACTICE -->
+    <section id="practice" class="panel active">
+      <div class="grade-bar" id="gradeBar">
+        <button class="grade-btn active" data-grade="1">Lớp 1</button>
+        <button class="grade-btn" data-grade="2">Lớp 2</button>
+        <button class="grade-btn" data-grade="3">Lớp 3</button>
+        <button class="grade-btn" data-grade="4">Lớp 4</button>
+        <button class="grade-btn" data-grade="5">Lớp 5</button>
+      </div>
+
+      <div class="question-box">
+        <div class="visual-dots" id="visualDots"></div>
+        <div class="question-text" id="questionText">...</div>
+        <div class="hint-text" id="hintText">Chọn đáp án đúng hoặc tự nhập số bên dưới để nhận +10 sao.</div>
+      </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="input-row">
+        <input type="number" id="manualAnswer" class="answer-input" placeholder="Nhập đáp án..." />
+        <button class="btn btn-primary" id="checkManualBtn">Kiểm tra</button>
+        <button class="btn btn-secondary" id="nextQuestionBtn">Câu mới</button>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+    </section>
+
+    <!-- TAB 2: MULTIPLICATION -->
+    <section id="multiplication" class="panel">
+      <h2>Bảng cửu chương tương tác (1 – 10)</h2>
+      <p class="hint-text" style="margin-top:4px;">Chọn một bảng nhân để xem nhanh và luyện tập.</p>
+      <div class="grade-bar" id="multSelector" style="margin-top:12px;"></div>
+      <div class="table-grid" id="multGrid"></div>
+    </section>
+
+    <!-- TAB 3: SHOP -->
+    <section id="shop" class="panel">
+      <h2>Cửa hàng đổi huy hiệu &amp; linh vật</h2>
+      <p class="hint-text" style="margin-top:4px;">Dùng sao kiếm được từ phần Luyện tập để mở khóa bạn đồng hành.</p>
+      <div class="shop-grid" id="shopGrid"></div>
+    </section>
+
+    <!-- TAB 4: NOTES & SKETCHPAD -->
+    <section id="notes" class="panel">
+      <div class="two-col">
+        <div>
+          <h2>Ghi chú &amp; công thức toán</h2>
+          <p class="hint-text" style="margin-bottom:10px;">Ghi chú được lưu tự động trên trình duyệt của bạn.</p>
+          <div class="note-form">
+            <input type="text" id="noteTitle" placeholder="Tiêu đề (VD: Chu vi hình chữ nhật)" />
+            <textarea id="noteContent" placeholder="Viết công thức, mẹo giải hoặc nội dung cần ghi nhớ..."></textarea>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <select id="noteColor">
+                <option value="#fef9c3">Vàng nhạt</option>
+                <option value="#e0f2fe">Xanh dương nhạt</option>
+                <option value="#dcfce7">Xanh lá nhạt</option>
+                <option value="#fce7f3">Hồng nhạt</option>
+              </select>
+              <button class="btn btn-primary" id="saveNoteBtn">Lưu ghi chú</button>
+            </div>
+          </div>
+          <div class="note-list" id="noteList"></div>
+        </div>
+
+        <div>
+          <h2>Bảng nháp ô ly</h2>
+          <p class="hint-text" style="margin-bottom:10px;">Dùng ngón tay hoặc chuột để đặt tính nháp, vẽ hình.</p>
+          <div class="canvas-toolbar">
+            <label for="penColor">Màu bút:</label>
+            <input type="color" id="penColor" value="#1e293b" />
+            <label for="penSize">Nét:</label>
+            <input type="range" id="penSize" min="2" max="12" value="3" />
+            <button class="btn btn-secondary" id="clearCanvasBtn">Xóa bảng</button>
+          </div>
+          <canvas id="sketchCanvas" class="sketch-pad"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "hoc_toan_vui_nhon_v1";
+
+    const petsData = [
+      { id: "fox", name: "Cáo Con Thông Minh", icon: "🦊", cost: 20 },
+      { id: "owl", name: "Cú Mèo Học Giả", icon: "🦉", cost: 40 },
+      { id: "panda", name: "Gấu Trúc Toán Học", icon: "🐼", cost: 70 },
+      { id: "dino", name: "Khủng Long Siêu Tốc", icon: "🦕", cost: 100 },
+      { id: "unicorn", name: "Kỳ Lân Cầu Vồng", icon: "🦄", cost: 150 },
+      { id: "dragon", name: "Rồng Vàng Trạng Nguyên", icon: "🐉", cost: 220 }
+    ];
+
+    let state = {
+      stars: 0,
+      streak: 0,
+      grade: 1,
+      unlockedPets: [],
+      notes: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Không đọc được localStorage:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Không lưu được localStorage:", e);
+      }
+    }
+
+    function updateStatsUI() {
+      document.getElementById("starCount").textContent = state.stars;
+      document.getElementById("streakCount").textContent = state.streak;
+      document.getElementById("unlockedCount").textContent = state.unlockedPets.length;
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "notes") resizeCanvas();
+      });
+    });
+
+    // Practice generator
+    let currentQuestion = null;
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateQuestion(grade) {
+      let a, b, op, ans, visual = "", hint = "";
+
+      if (grade === 1) {
+        op = Math.random() < 0.65 ? "+" : "-";
+        if (op === "+") {
+          a = randInt(1, 10);
+          b = randInt(1, 10);
+          ans = a + b;
+          if (ans <= 12) {
+            visual = "🍎".repeat(a) + "  +  " + "🍊".repeat(b);
+          }
+          hint = "Đếm gộp số lượng hai nhóm lại với nhau.";
+        } else {
+          a = randInt(3, 18);
+          b = randInt(1, a - 1);
+          ans = a - b;
+          hint = "Lấy số lớn trừ đi số bé.";
+        }
+      } else if (grade === 2) {
+        op = Math.random() < 0.5 ? "+" : "-";
+        a = randInt(12, 85);
+        b = randInt(5, 45);
+        if (op === "-" && b > a) [a, b] = [b, a];
+        ans = op === "+" ? a + b : a - b;
+        hint = "Cộng hoặc trừ theo từng hàng đơn vị rồi đến hàng chục.";
+      } else if (grade === 3) {
+        const pick = randInt(1, 3);
+        if (pick === 1) {
+          op = "×";
+          a = randInt(2, 9);
+          b = randInt(2, 9);
+          ans = a * b;
+          hint = `Nhẩm bảng nhân ${a}.`;
+        } else if (pick === 2) {
+          op = "÷";
+          b = randInt(2, 9);
+          ans = randInt(2, 9);
+          a = b * ans;
+          hint = `Tìm số nhân với ${b} để được ${a}.`;
+        } else {
+          op = "+";
+          a = randInt(100, 500);
+          b = randInt(100, 450);
+          ans = a + b;
+          hint = "Cộng lần lượt từ hàng đơn vị sang hàng trăm.";
+        }
+      } else if (grade === 4) {
+        const pick = randInt(1, 3);
+        if (pick === 1) {
+          op = "×";
+          a = randInt(12, 45);
+          b = randInt(3, 12);
+          ans = a * b;
+          hint = `Tách ${a} thành phần chục và đơn vị để nhân dễ hơn.`;
+        } else if (pick === 2) {
+          op = "÷";
+          b = randInt(3, 12);
+          ans = randInt(12, 40);
+          a = b * ans;
+          hint = `Thực hiện chia từ trái sang phải.`;
+        } else {
+          op = "-";
+          a = randInt(1200, 9500);
+          b = randInt(350, 4000);
+          ans = a - b;
+          hint = "Nhớ mượn đúng khi chữ số bị trừ nhỏ hơn chữ số trừ.";
+        }
+      } else {
+        const pick = randInt(1, 3);
+        if (pick === 1) {
+          op = "+";
+          a = Number((randInt(10, 95) + randInt(1, 9) * 0.1).toFixed(1));
+          b = Number((randInt(5, 60) + randInt(1, 9) * 0.1).toFixed(1));
+          ans = Number((a + b).toFixed(1));
+          hint = "Đặt dấu phẩy thẳng cột khi cộng số thập phân.";
+        } else if (pick === 2) {
+          op = "×";
+          a = Number((randInt(2, 15) + randInt(1, 9) * 0.1).toFixed(1));
+          b = randInt(2, 8);
+          ans = Number((a * b).toFixed(1));
+          hint = "Nhân như số tự nhiên rồi đếm phần thập phân.";
+        } else {
+          op = "×";
+          a = randInt(15, 60);
+          b = randInt(10, 25);
+          ans = a * b;
+          hint = "Kiểm tra lại bằng phép tính ước lượng.";
+        }
+      }
+
+      const choices = new Set([ans]);
+      while (choices.size < 4) {
+        const delta = grade === 5 ? Number((randInt(-5, 5) * 0.5 || 1.5).toFixed(1)) : randInt(-10, 10);
+        const candidate = grade === 5 ? Number((ans + delta).toFixed(1)) : ans + delta;
+        if (candidate >= 0 && candidate !== ans) {
+          choices.add(candidate);
+        }
+      }
+
+      return {
+        text: `${a} ${op} ${b} = ?`,
+        answer: ans,
+        visual,
+        hint,
+        options: Array.from(choices).sort(() => Math.random() - 0.5)
+      };
+    }
+
+    function renderQuestion() {
+      currentQuestion = generateQuestion(state.grade);
+      document.getElementById("visualDots").textContent = currentQuestion.visual;
+      document.getElementById("questionText").textContent = currentQuestion.text;
+      document.getElementById("hintText").textContent = currentQuestion.hint;
+      document.getElementById("feedback").textContent = "";
+      document.getElementById("feedback").className = "feedback";
+      document.getElementById("manualAnswer").value = "";
+
+      const grid = document.getElementById("optionsGrid");
+      grid.innerHTML = "";
+      currentQuestion.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(opt, btn));
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(val, clickedBtn = null) {
+      if (!currentQuestion || Number.isNaN(val)) return;
+      const fb = document.getElementById("feedback");
+      const isRight = Math.abs(Number(val) - Number(currentQuestion.answer)) < 1e-6;
+
+      if (isRight) {
+        state.stars += 10;
+        state.streak += 1;
+        saveState();
+        updateStatsUI();
+        renderShop();
+        if (clickedBtn) clickedBtn.classList.add("correct");
+        fb.textContent = `Chính xác! +10 sao (Chuỗi đúng: ${state.streak})`;
+        fb.className = "feedback ok";
+        setTimeout(renderQuestion, 900);
+      } else {
+        state.streak = 0;
+        saveState();
+        updateStatsUI();
+        if (clickedBtn) clickedBtn.classList.add("wrong");
+        fb.textContent = `Chưa đúng rồi! Đáp án là ${currentQuestion.answer}. Thử câu tiếp nhé!`;
+        fb.className = "feedback err";
+      }
+    }
+
+    document.querySelectorAll(".grade-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".grade-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.grade = Number(btn.dataset.grade);
+        saveState();
+        renderQuestion();
+      });
+    });
+
+    document.getElementById("checkManualBtn").addEventListener("click", () => {
+      const val = parseFloat(document.getElementById("manualAnswer").value);
+      if (Number.isNaN(val)) {
+        const fb = document.getElementById("feedback");
+        fb.textContent = "Bạn hãy nhập một con số trước nhé.";
+        fb.className = "feedback err";
+        return;
+      }
+      handleAnswer(val);
+    });
+
+    document.getElementById("nextQuestionBtn").addEventListener("click", renderQuestion);
+
+    // Multiplication table
+    let activeMult = 2;
+    function initMultiplication() {
+      const selector = document.getElementById("multSelector");
+      selector.innerHTML = "";
+      for (let i = 1; i <= 10; i++) {
+        const b = document.createElement("button");
+        b.className = "grade-btn" + (i === activeMult ? " active" : "");
+        b.textContent = `Bảng ${i}`;
+        b.addEventListener("click", () => {
+          activeMult = i;
+          initMultiplication();
+        });
+        selector.appendChild(b);
+      }
+
+      const grid = document.getElementById("multGrid");
+      grid.innerHTML = "";
+      for (let j = 1; j <= 10; j++) {
+        const card = document.createElement("div");
+        card.className = "mult-card";
+        card.innerHTML = `${activeMult} × ${j} = <span>${activeMult * j}</span>`;
+        grid.appendChild(card);
+      }
+    }
+
+    // Shop
+    function renderShop() {
+      const grid = document.getElementById("shopGrid");
+      grid.innerHTML = "";
+      petsData.forEach((pet) => {
+        const unlocked = state.unlockedPets.includes(pet.id);
+        const card = document.createElement("div");
+        card.className = "pet-card" + (unlocked ? " unlocked" : "");
+        card.innerHTML = `
+          <div class="pet-icon">${pet.icon}</div>
+          <div style="font-weight:700; margin-bottom:4px;">${pet.name}</div>
+          <div class="hint-text" style="margin-bottom:10px;">Giá: ${pet.cost} ⭐</div>
+        `;
+        const btn = document.createElement("button");
+        if (unlocked) {
+          btn.className = "btn btn-success";
+          btn.textContent = "Đã sở hữu";
+          btn.disabled = true;
+        } else {
+          btn.className = "btn btn-primary";
+          btn.textContent = state.stars >= pet.cost ? "Mở khóa ngay" : "Chưa đủ sao";
+          btn.disabled = state.stars < pet.cost;
+          btn.addEventListener("click", () => {
+            if (state.stars >= pet.cost && !unlocked) {
+              state.stars -= pet.cost;
+              state.unlockedPets.push(pet.id);
+              saveState();
+              updateStatsUI();
+              renderShop();
+            }
+          });
+        }
+        card.appendChild(btn);
+        grid.appendChild(card);
+      });
+    }
+
+    // Notes
+    function renderNotes() {
+      const list = document.getElementById("noteList");
+      list.innerHTML = "";
+      if (!state.notes.length) {
+        list.innerHTML = `<p class="hint-text">Chưa có ghi chú nào. Hãy thêm công thức hoặc điều bạn muốn nhớ.</p>`;
+        return;
+      }
+      state.notes.forEach((n, idx) => {
+        const item = document.createElement("div");
+        item.className = "note-item";
+        item.style.background = n.color || "#fef9c3";
+
+        const head = document.createElement("div");
+        head.className = "note-item-head";
+
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = n.title || "Ghi chú không tiêu đề";
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn btn-danger";
+        delBtn.style.padding = "4px 10px";
+        delBtn.style.fontSize = "0.8rem";
+        delBtn.textContent = "Xóa";
+        delBtn.addEventListener("click", () => {
+          state.notes.splice(idx, 1);
+          saveState();
+          renderNotes();
+        });
+
+        head.appendChild(titleSpan);
+        head.appendChild(delBtn);
+
+        const bodyP = document.createElement("p");
+        bodyP.style.whiteSpace = "pre-wrap";
+        bodyP.textContent = n.content;
+
+        item.appendChild(head);
+        item.appendChild(bodyP);
+        list.appendChild(item);
+      });
+    }
+
+    document.getElementById("saveNoteBtn").addEventListener("click", () => {
+      const title = document.getElementById("noteTitle").value.trim();
+      const content = document.getElementById("noteContent").value.trim();
+      const color = document.getElementById("noteColor").value;
+      if (!title && !content) return;
+      state.notes.unshift({ title, content, color });
+      saveState();
+      renderNotes();
+      document.getElementById("noteTitle").value = "";
+      document.getElementById("noteContent").value = "";
+    });
+
+    // Sketchpad
+    const canvas = document.getElementById("sketchCanvas");
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const temp = document.createElement("canvas");
+      temp.width = canvas.width;
+      temp.height = canvas.height;
+      temp.getContext("2d").drawImage(canvas, 0, 0);
+
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      ctx.drawImage(temp, 0, 0);
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      const pos = getPos(e);
+      lastX = pos.x;
+      lastY = pos.y;
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.strokeStyle = document.getElementById("penColor").value;
+      ctx.lineWidth = document.getElementById("penSize").value;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      lastX = pos.x;
+      lastY = pos.y;
+    }
+
+    function stopDraw() {
+      drawing = false;
+    }
+
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", stopDraw);
+
+    canvas.addEventListener("touchstart", startDraw, { passive: false });
+    canvas.addEventListener("touchmove", moveDraw, { passive: false });
+    window.addEventListener("touchend", stopDraw);
+
+    document.getElementById("clearCanvasBtn").addEventListener("click", () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+
+    // Boot
+    loadState();
+    updateStatsUI();
+    renderQuestion();
+    initMultiplication();
+    renderShop();
+    renderNotes();
+    resizeCanvas();
+  </script>
+</body>
+</html>
